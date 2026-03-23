@@ -1,0 +1,74 @@
+<?php
+declare(strict_types=1);
+
+// Clase abstracta: define propiedades y métodos comunes
+abstract class Producto {
+    protected string $nombre;
+    protected float $precio;
+
+    public function __construct(string $nombre, float $precio) {
+        $this->nombre = $nombre;
+        $this->precio = $precio;
+    }
+
+    // Método abstracto: cada subclase lo implementará a su manera
+    abstract public function mostrarInfo(): string;
+
+    // Método abstracto: cada producto calcula su precio final distinto
+    abstract public function calcularPrecioFinal(): float;
+}
+
+// Subclase Pelicula: hereda de Producto
+class Pelicula extends Producto {
+    private string $genero;
+
+    public function __construct(string $nombre, float $precio, string $genero) {
+        parent::__construct($nombre, $precio);
+        $this->genero = $genero;
+    }
+
+    // Implementación específica para Pelicula
+    public function mostrarInfo(): string {
+        return "Película: {$this->nombre}, Género: {$this->genero}, Precio base: {$this->precio}";
+    }
+
+    // Supongamos que las películas tienen un descuento del 10%
+    public function calcularPrecioFinal(): float {
+        return $this->precio * 0.9;
+    }
+}
+
+// Subclase Videojuego: hereda de Producto
+class Videojuego extends Producto {
+    private string $plataforma;
+
+    public function __construct(string $nombre, float $precio, string $plataforma) {
+        parent::__construct($nombre, $precio);
+        $this->plataforma = $plataforma;
+    }
+
+    // Implementación específica para Videojuego
+    public function mostrarInfo(): string {
+        return "Videojuego: {$this->nombre}, Plataforma: {$this->plataforma}, Precio base: {$this->precio}";
+    }
+
+    // Supongamos que los videojuegos tienen un impuesto adicional del 15%
+    public function calcularPrecioFinal(): float {
+        return $this->precio * 1.15;
+    }
+}
+
+// Programa principal: demostración de polimorfismo
+$inventario = [
+    new Pelicula("Jurassic Park", 100.0, "Aventura"),
+    new Videojuego("The Legend of Zelda", 1200.0, "Nintendo Switch"),
+    new Pelicula("Titanic", 80.0, "Drama"),
+    new Videojuego("Halo Infinite", 1500.0, "Xbox")
+];
+
+// Polimorfismo: tratamos todos como Producto, pero cada uno responde distinto
+foreach ($inventario as $producto) {
+    echo $producto->mostrarInfo() . PHP_EOL;
+    echo "Precio final: " . $producto->calcularPrecioFinal() . PHP_EOL;
+    echo "-----------------------------" . PHP_EOL;
+}
